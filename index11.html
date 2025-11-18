@@ -1,0 +1,179 @@
+<!DOCTYPE html> 
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Hosts Information Report</title>
+      <link rel="stylesheet" href="style11.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+   </head>
+   <body>
+      <div class="header-section">
+         <h1>Hosts Location Report</h1>
+      </div>
+      <!-- Stats Cards Section --> 
+      <div class="stats-section">
+         <div class="stats-grid">
+            <div class="stat-card">
+               <div class="stat-header"> <span class="stat-title">Total Hosts</span> <i class="fa-solid fa-desktop fa-2x" style="color: #5f1ebe;"></i> </div>
+               <div class="stat-value" id="totalHosts">0</div>
+               <div class="stat-change">Active systems</div>
+            </div>
+            <div class="stat-card" id="geoServicesCard">
+               <div class="stat-header"> <span class="stat-title">Home Network</span> <i class="fa-solid fa-wifi fa-2x" style="color: #5f1ebe;"></i> </div>
+               <div class="stat-value" id="geoServicesOn">0</div>
+               <div class="stat-change" id="geoServicesPercent">0% active</div>
+            </div>
+            <div class="stat-card" id="geoTabCard">
+               <div class="stat-header"> <span class="stat-title">Corporate Network</span> <i class="fa-solid fa-wifi fa-2x" style="color: #5f1ebe;"></i> </div>
+               <div class="stat-value" id="geoTabOn">0</div>
+               <div class="stat-change" id="geoTabPercent">0% active</div>
+            </div>
+
+            <div class="stat-card" id="vpnCard">
+               <div class="stat-header"> <span class="stat-title">VPN Active</span> <i class="fa-solid fa-lock fa-2x" style="color: #5f1ebe;"></i> </div>
+               <div class="stat-value" id="vpnsOn">0</div>
+               <div class="stat-change" id="vpnsPercent">0% connected</div>
+            </div>
+         </div>
+      </div>
+      <!-- Search Bar Section --> 
+      <div class="search-bar-container">
+         <!-- LEFT SIDE: Search --> 
+         <div class="left-group">
+            <div class="search-input-wrapper"> 
+               <i class="fa-solid fa-magnifying-glass" style="color: #5f1ebe; margin-right: 8px;"></i> 
+               <input type="text" id="tableSearch" placeholder="Search..." /> 
+            </div>
+            <div class="export-dropdown">
+               <button id="exportBtn" class="export-btn">Export </button>
+               <div class="export-options" id="exportOptions">
+                  <a href="#" data-type="pdf">Export as PDF</a>
+                  <a href="#" data-type="html">Export as HTML</a>
+                  <a href="#" data-type="xlsx">Export as XLSX</a>
+               </div>
+            </div>
+         </div>
+
+
+         <!-- RIGHT SIDE: Column Toggle & Filter --> 
+         <div class="right-controls">
+            <div class="column-toggle-container">
+               <button id="columnToggleBtn" class="column-toggle-btn">
+                  <i class="fa-solid fa-columns" style="color: #5f1ebe; margin-right: 6px;"></i>
+                  Columns
+               </button>
+               <div id="columnToggleMenu" class="column-toggle-menu">
+                  <label class="all-columns"><input type = "checkbox" id="checkAllColumns" checked> All </label>
+                  <label><input type="checkbox" data-column="hostname" checked> Hostname</label>
+                  <label><input type="checkbox" data-column="ip_address" checked> IP Address</label>
+                  <label><input type="checkbox" data-column="country" checked> Country</label>
+                  <label><input type="checkbox" data-column="state" checked> State</label>
+                  <label><input type="checkbox" data-column="city" checked> City</label>
+                  <label><input type="checkbox" data-column="last_location" checked> Last Location</label>
+                  <label><input type="checkbox" data-column="current_location" checked> Current Location</label>
+                  <label><input type="checkbox" data-column="type_of_network" checked> Type of Network</label>
+                  <label><input type="checkbox" data-column="last_report_time" checked> Last Report Time</label>
+                  <label><input type="checkbox" data-column="vpn_status" checked> VPN Status</label>
+                  <label><input type="checkbox" data-column="organization" checked> Organization</label>
+               </div>
+            </div>
+            
+            <div class="filter-container">
+               <button id="filterBtn" class="filter-btn"> 
+                  <i class="fa-solid fa-filter" style="color: #5f1ebe; margin-right: 6px;"></i> 
+                  Filter 
+               </button> 
+               <div id="filterMenu" class="filter-menu" style="display:none;">
+                  <label>Hostname: <input type="text" id="filterHostname" placeholder="Enter hostname" /></label> 
+                  <label>IP Address: <input type="text" id="filterIP" placeholder="Enter IP address" /></label> 
+                  <label>Country: <input type="text" id="filterCountry" placeholder="Enter country" /></label> 
+                  <label>State: <input type="text" id="filterState" placeholder="Enter state" /></label> 
+                  <label>City: <input type="text" id="filterCity" placeholder="Enter city" /></label> 
+                  <label>
+                       Type of Network:
+                      <select id="filterNetworkType">
+                      <option value="">All</option>
+                      <option value="home">Home</option>
+                      <option value="corporate">Corporate</option>
+                      <option value="unknown">Unknown</option>
+                     </select>
+                  </label>
+                  <label>
+                      Last Report Time:
+                      <input type="datetime-local" id="filterReportTime" />
+                  </label>
+                  <label>
+                     VPN: 
+                     <select id="filterVPN">
+                        <option value="">All</option>
+                        <option value="on">On</option>
+                        <option value="off">Off</option>
+                     </select>
+                  </label>
+                  <label>Organization: <input type="text" id="filterOrg" placeholder="Enter organization" /> </label> 
+                  <div class="filter-actions"> 
+                     <button id="applyFilter">Apply</button> 
+                     <button id="clearFilter">Clear</button> 
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- Table Section --> 
+      <div class="table-section">
+         <table id="hostsTable">
+            <thead>
+               <tr>
+                  <th data-column="hostname">Hostname</th>
+                  <th data-column="ip_address">IP Address</th>
+                  <th data-column="country">Country</th>
+                  <th data-column="state">State</th>
+                  <th data-column="city">City</th>
+                  <th data-column="last_location">Last Known Location</th>
+                  <th data-column="current_location">Current Known Location</th>
+                  <th data-column="type_of_network">Type of Network</th>
+                  <th data-column="last_report_time">Last Report Time</th>
+                  <th data-column="vpn_status">VPN Status</th>
+                  <th data-column="organization">Organization</th>
+               </tr>
+            </thead>
+            <tbody></tbody>
+         </table>
+         
+         <!-- Pagination --> 
+         <div class="pagination"> 
+             <div class="page-size-container">
+    <label for="pageSizeSelect">Rows per page:</label>
+    <select id="pageSizeSelect" class="rows-dropdown" >
+      <option value="all">All</option>
+      <option value="10">10</option>
+      <option value="20">20</option>
+      <option value="50">50</option>
+      <option value="100">100</option>
+    </select>
+  </div>
+
+    <a href="mailto:example@gmail.com" class="pagination-email">example@gmail.com</a>
+
+  <div class="page-buttons">
+    <button id="prevBtn">Prev</button>
+    <span id="pageNumbers"></span>
+    <button id="nextBtn">Next</button>
+  </div>
+         </div>
+      </div>
+      
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+      <script src="script11.js"></script> 
+   </body>
+</html>
